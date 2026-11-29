@@ -7,7 +7,7 @@
 - **Official URL**: https://air-draw-pro-72a8c.web.app/
 - **GitHub Repository**: https://github.com/nikithpadmanabhuni/air-draw
 - **Author**: Nikith Padmanabhuni (Web & App Developer — Building with AI)
-- **Copyright**: Made by Nikith Padmanabhuni. All rights reserved.
+- **Copyright**: made by nikith padmanabhuni. all rights reserved.
 - **GitHub Profile**: https://github.com/nikithpadmanabhuni
 - **License**: MIT
 - **Inference Engine**: Google MediaPipe Hands (21 3D landmarks, WebAssembly)
