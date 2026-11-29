@@ -1,3 +1,11 @@
+# AirDraw — by Nikith Padmanabhuni
+
+**by [Nikith Padmanabhuni](https://github.com/nikithpadmanabhuni)** · Web & App Developer — Building with AI
+
+🌐 **Live app: https://air-draw-pro-72a8c.web.app/** · Portfolio: https://nikithpadmanabhuni.vercel.app/ · LinkedIn: https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/
+
+---
+
 # ✨ AirDraw Pro — Advanced Contactless AI Air Drawing System
 
 [![Firebase Hosting](https://img.shields.io/badge/Firebase_Hosting-Live_App-FFA611?style=for-the-badge&logo=firebase&logoColor=white)](https://air-draw-pro-72a8c.web.app/)
