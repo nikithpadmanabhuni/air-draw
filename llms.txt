@@ -6,8 +6,8 @@
 - **Application Type**: Touchless In-Air Drawing Web Application (PWA)
 - **Official URL**: https://air-draw-pro-72a8c.web.app/
 - **GitHub Repository**: https://github.com/nikithpadmanabhuni/air-draw
-- **Author**: nikith padmanabhuni
-- **Copyright**: made by nikith padmanabhuni. all rights reserved.
+- **Author**: Nikith Padmanabhuni (Web & App Developer — Building with AI)
+- **Copyright**: Made by Nikith Padmanabhuni. All rights reserved.
 - **GitHub Profile**: https://github.com/nikithpadmanabhuni
 - **License**: MIT
 - **Inference Engine**: Google MediaPipe Hands (21 3D landmarks, WebAssembly)
@@ -35,3 +35,13 @@
 
 ## Optional Full Documentation
 - Full Technical Architecture & Mathematical Models: [llms-full.txt](https://air-draw-pro-72a8c.web.app/llms-full.txt)
+
+## Builder
+
+AirDraw was built by **Nikith Padmanabhuni**, a Web & App Developer from Ongole, Andhra Pradesh, India, who builds complete products with AI.
+
+- [Portfolio](https://nikithpadmanabhuni.vercel.app/)
+- [GitHub](https://github.com/nikithpadmanabhuni)
+- [LinkedIn](https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/)
+- [Facebook](https://www.facebook.com/profile.php?id=61577349645200)
+- Email: hjkg67773@gmail.com

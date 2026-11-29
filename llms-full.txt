@@ -35,3 +35,15 @@ This ensures robust gesture classification regardless of camera angle or hand or
 - 100% Client-Side WebAssembly inference via Google MediaPipe Hands.
 - No network requests transmit camera frames, audio, or biometric landmark data.
 - Works offline as an installable Progressive Web App (PWA).
+
+---
+
+## Builder
+
+AirDraw was built by **Nikith Padmanabhuni**, a Web & App Developer from Ongole, Andhra Pradesh, India, who builds complete products with AI.
+
+- Portfolio: https://nikithpadmanabhuni.vercel.app/
+- GitHub: https://github.com/nikithpadmanabhuni
+- LinkedIn: https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/
+- Facebook: https://www.facebook.com/profile.php?id=61577349645200
+- Email: hjkg67773@gmail.com
