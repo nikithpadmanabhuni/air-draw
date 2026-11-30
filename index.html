@@ -494,6 +494,12 @@
             box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
         }
 
+        #eraserTool.active {
+            background: rgba(255, 51, 85, 0.28);
+            border-color: var(--accent-red);
+            box-shadow: 0 0 18px rgba(255, 51, 85, 0.65);
+        }
+
         .separator {
             width: 1px;
             height: 22px;
@@ -622,8 +628,9 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #fff;
+            background: #ff3355;
             display: inline-block;
+            flex-shrink: 0;
             transition: all 0.1s;
         }
 
@@ -1238,6 +1245,84 @@
             text-align: center;
         }
 
+        /* My Drawings Gallery Modal */
+        #galleryModal {
+            max-width: 680px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 12px;
+            max-height: 56vh;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-bottom: 18px;
+        }
+
+        .gallery-card {
+            background: rgba(10, 12, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .gallery-thumb-btn {
+            border: none;
+            background: #06070a;
+            padding: 0;
+            cursor: pointer;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            display: block;
+        }
+
+        .gallery-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-meta {
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .gallery-icon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .gallery-icon-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.18);
+        }
+
         /* Camera Notice Banner */
         .camera-alert-banner {
             position: absolute;
@@ -1331,11 +1416,16 @@
             }
 
             .slider-group {
-                display: none;
+                padding: 2px 7px;
+                gap: 5px;
+            }
+
+            .custom-range {
+                width: 48px;
             }
 
             .mobile-size-btn {
-                display: inline-flex;
+                display: none;
             }
 
             #modeHeader {
@@ -1551,13 +1641,25 @@
 
             <!-- Drawing Tools -->
             <button class="tool-btn active" id="penTool" title="Pen Mode (Key: P | Index Finger Up)"
-                onclick="setTool('pen')" aria-label="Pen Tool">✏️</button>
+                onclick="setTool('pen')" aria-label="Free Draw Pen Tool">✏️</button>
+            <button class="tool-btn" id="lineTool" title="Line Shape Mode"
+                onclick="setTool('line')" aria-label="Line Shape Tool" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.5" y1="13.5" x2="13.5" y2="2.5"/></svg>
+            </button>
+            <button class="tool-btn" id="rectTool" title="Rectangle Shape Mode"
+                onclick="setTool('rect')" aria-label="Rectangle Shape Tool" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="9" rx="1"/></svg>
+            </button>
+            <button class="tool-btn" id="circleTool" title="Circle Shape Mode"
+                onclick="setTool('circle')" aria-label="Circle Shape Tool" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/></svg>
+            </button>
             <button class="tool-btn" id="highlighterTool" title="Highlighter Mode (Key: H)"
                 onclick="setTool('highlighter')" aria-label="Highlighter Tool">🖍️</button>
             <button class="tool-btn" id="laserTool" title="Laser Pointer Mode (Key: L | Fading air beam)"
                 onclick="setTool('laser')" aria-label="Laser Pointer Tool">✨</button>
             <button class="tool-btn" id="eraserTool" title="Eraser Mode (Key: E | Open Hand)"
-                onclick="setTool('eraser')" aria-label="Eraser Tool">🧹</button>
+                onclick="toggleEraserTool()" aria-label="Toggle Eraser Mode" aria-pressed="false">🧹</button>
 
             <div class="separator"></div>
 
@@ -1586,7 +1688,7 @@
                 <!-- Custom Color Picker -->
                 <div class="custom-color-wrapper" title="Pick Custom Color" id="customColorWrapper">
                     <span>🎨</span>
-                    <input type="color" id="customColorPicker" value="#00e5ff" onchange="onCustomColorPick(this.value)"
+                    <input type="color" id="customColorPicker" value="#00e5ff" oninput="onCustomColorPick(this.value)" onchange="onCustomColorPick(this.value)"
                         aria-label="Custom Color Picker">
                 </div>
             </div>
@@ -1600,7 +1702,7 @@
             <!-- Brush Size -->
             <div class="slider-group" title="Adjust Brush Width">
                 <span class="size-indicator-dot" id="sizePreviewDot"></span>
-                <input type="range" class="custom-range" id="brushSize" min="2" max="36" value="6"
+                <input type="range" class="custom-range" id="brushSize" min="2" max="40" value="6"
                     aria-label="Brush Size Slider">
                 <span class="slider-label" id="brushSizeLabel">6px</span>
             </div>
@@ -1637,10 +1739,12 @@
                 aria-label="Redo">↪️</button>
             <button class="tool-btn" id="clearBtn" title="Clear Canvas (Key: C | Rock 🤟 Gesture)"
                 onclick="openClearModal()" aria-label="Clear All">🗑️</button>
-            <button class="tool-btn" id="saveBtn" title="Save Drawing to Storage (Ctrl+S | Thumbs Up 👍)"
-                onclick="saveDrawing()" aria-label="Save Drawing">💾</button>
-            <button class="tool-btn" id="downloadBtn" title="Download Image (Key: D)"
-                onclick="openDownloadModal()" aria-label="Download Image">📥</button>
+            <button class="tool-btn" id="saveBtn" title="Save to Gallery (Ctrl+S | Thumbs Up 👍)"
+                onclick="saveDrawing()" aria-label="Save to Gallery">💾</button>
+            <button class="tool-btn" id="galleryBtn" title="My Drawings Gallery"
+                onclick="openGalleryModal()" aria-label="Open My Drawings Gallery">🖼️</button>
+            <button class="tool-btn" id="downloadBtn" title="Download PNG (Key: D)"
+                onclick="openDownloadModal()" aria-label="Download PNG">📥</button>
             <button class="tool-btn" id="toggleSkeletonBtn" title="Toggle Hand Skeleton Wireframe (Key: S)"
                 onclick="toggleSkeleton()" aria-label="Toggle Skeleton">🦴</button>
             <button class="tool-btn" id="toggleAudioBtn" title="Toggle Sound FX (Key: M)" onclick="toggleAudio()"
@@ -1804,36 +1908,63 @@
         <p class="dialog-body">This will wipe all active drawing strokes. You can undo this with ↩️ if needed.</p>
         <div class="dialog-actions">
             <button type="button" class="btn-modern btn-modern-ghost"
-                onclick="document.getElementById('clearModal').close()">Cancel</button>
-            <button type="button" class="btn-modern btn-modern-danger" onclick="confirmClearAction()">Yes, Clear
-                All</button>
+                onclick="document.getElementById('clearModal').close()" aria-label="Cancel Clear Canvas">Cancel</button>
+            <button type="button" class="btn-modern btn-modern-danger" onclick="confirmClearAction()"
+                aria-label="Confirm Clear Canvas">Yes, Clear All</button>
         </div>
     </dialog>
 
     <!-- Download Options Modal -->
     <dialog id="downloadModal" closedby="any" aria-labelledby="downloadModalTitle">
-        <h2 id="downloadModalTitle" class="dialog-title">📥 Download Artwork</h2>
-        <p class="dialog-body">Choose your desired download format:</p>
+        <h2 id="downloadModalTitle" class="dialog-title">📥 Export Artwork</h2>
+        <p class="dialog-body">Download as PNG or copy directly to your clipboard:</p>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-            <button type="button" class="btn-modern btn-modern-ghost" style="text-align: left; padding: 12px 18px;"
-                onclick="executeDownload('dark')">
-                <strong>🌌 Dark Space PNG (.png)</strong><br>
-                <small style="color: var(--text-muted)">High-contrast dark canvas showcasing neon stroke glows</small>
+            <button type="button" class="btn-modern btn-modern-primary" style="text-align: left; padding: 12px 18px;"
+                onclick="executeDownload('current')" aria-label="Download PNG">
+                <strong>⬇️ Download PNG (.png)</strong><br>
+                <small style="opacity: 0.9;">Exports airdraw-&lt;timestamp&gt;.png with dark/active background</small>
+            </button>
+            <button type="button" class="btn-modern btn-modern-ghost" id="copyImageBtn"
+                style="text-align: left; padding: 12px 18px;" onclick="copyDrawingToClipboard()"
+                aria-label="Copy Image to Clipboard">
+                <strong>📋 Copy Image to Clipboard</strong><br>
+                <small style="color: var(--text-muted)">Copies the PNG image directly via Clipboard API</small>
             </button>
             <button type="button" class="btn-modern btn-modern-ghost" style="text-align: left; padding: 12px 18px;"
-                onclick="executeDownload('transparent')">
+                onclick="executeDownload('transparent')" aria-label="Download Transparent PNG">
                 <strong>✨ Transparent PNG (.png)</strong><br>
                 <small style="color: var(--text-muted)">Isolated strokes for graphic design, stickers & overlays</small>
             </button>
             <button type="button" class="btn-modern btn-modern-ghost" style="text-align: left; padding: 12px 18px;"
-                onclick="executeDownload('camera')">
+                onclick="executeDownload('camera')" aria-label="Download Webcam Freezeframe PNG">
                 <strong>📷 Webcam Freezeframe + Artwork</strong><br>
                 <small style="color: var(--text-muted)">Combines current video backdrop with your air drawing</small>
             </button>
         </div>
         <div class="dialog-actions">
             <button type="button" class="btn-modern btn-modern-ghost"
-                onclick="document.getElementById('downloadModal').close()">Close</button>
+                onclick="document.getElementById('downloadModal').close()" aria-label="Close Export Dialog">Close</button>
+        </div>
+    </dialog>
+
+    <!-- My Drawings Gallery Modal -->
+    <dialog id="galleryModal" closedby="any" aria-labelledby="galleryModalTitle">
+        <h2 id="galleryModalTitle" class="dialog-title">🖼️ My Drawings Gallery</h2>
+        <p class="dialog-body" id="gallerySubtitle">Saved locally in your browser (up to 12 drawings, newest first). Tap a thumbnail to load it onto the canvas.</p>
+        <div id="galleryGrid" class="gallery-grid"></div>
+        <div class="dialog-actions">
+            <button type="button" class="btn-modern btn-modern-primary" onclick="saveDrawing(); renderGalleryGrid();" aria-label="Save Current Drawing to Gallery">💾 Save Current</button>
+            <button type="button" class="btn-modern btn-modern-ghost" onclick="document.getElementById('galleryModal').close()" aria-label="Close Gallery">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Confirm Load Drawing Over Unsaved Work -->
+    <dialog id="galleryLoadConfirmModal" closedby="any" aria-labelledby="galleryLoadConfirmTitle">
+        <h2 id="galleryLoadConfirmTitle" class="dialog-title">⚠️ Replace Unsaved Drawing?</h2>
+        <p class="dialog-body">Your current canvas has unsaved changes. Loading this drawing from the gallery will replace it.</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn-modern btn-modern-ghost" onclick="document.getElementById('galleryLoadConfirmModal').close()" aria-label="Cancel Load Drawing">Cancel</button>
+            <button type="button" class="btn-modern btn-modern-primary" onclick="confirmGalleryLoad()" aria-label="Confirm Load Drawing">Load Drawing</button>
         </div>
     </dialog>
 
@@ -2086,7 +2217,12 @@
             currentFps: 0,
             isMouseDown: false,
             hasActiveTrack: false,
-            strokePointCount: 0
+            strokePointCount: 0,
+            shapeStartPoint: null,
+            shapeCurrentPoint: null,
+            shapeColor: null,
+            hasUnsavedWork: false,
+            pendingGalleryLoadId: null
         };
 
         // ==================== AUDIO SYNTHESIZER ====================
@@ -2231,14 +2367,27 @@
             } else {
                 state.historyIndex++;
             }
+            if (state.historyIndex > 0) {
+                state.hasUnsavedWork = true;
+            }
             updateHistoryControls();
         }
 
         function updateHistoryControls() {
             const undoBtn = document.getElementById('undoBtn');
             const redoBtn = document.getElementById('redoBtn');
-            if (undoBtn) undoBtn.style.opacity = state.historyIndex > 0 ? '1' : '0.4';
-            if (redoBtn) redoBtn.style.opacity = state.historyIndex < state.history.length - 1 ? '1' : '0.4';
+            const canUndo = state.historyIndex > 0;
+            const canRedo = state.historyIndex < state.history.length - 1;
+            if (undoBtn) {
+                undoBtn.style.opacity = canUndo ? '1' : '0.4';
+                undoBtn.disabled = !canUndo;
+                undoBtn.setAttribute('aria-disabled', String(!canUndo));
+            }
+            if (redoBtn) {
+                redoBtn.style.opacity = canRedo ? '1' : '0.4';
+                redoBtn.disabled = !canRedo;
+                redoBtn.setAttribute('aria-disabled', String(!canRedo));
+            }
         }
 
         function undo() {
@@ -2268,10 +2417,16 @@
         // ==================== TOOLS, COLORS & BACKGROUNDS ====================
         function setTool(tool) {
             state.currentTool = tool;
-            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tool-btn').forEach(b => {
+                b.classList.remove('active');
+                if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
+            });
 
             const toolMap = {
                 'pen': { id: 'penTool', label: '✏️ PEN MODE — Draw with Index Finger', color: 'var(--accent-cyan)' },
+                'line': { id: 'lineTool', label: '📐 LINE SHAPE — Point/Drag & Release to Draw', color: 'var(--accent-cyan)' },
+                'rect': { id: 'rectTool', label: '⬜ RECTANGLE SHAPE — Point/Drag & Release to Draw', color: 'var(--accent-purple)' },
+                'circle': { id: 'circleTool', label: '⭕ CIRCLE SHAPE — Point/Drag & Release to Draw', color: 'var(--accent-pink)' },
                 'highlighter': { id: 'highlighterTool', label: '🖍️ HIGHLIGHTER MODE — Translucent Glow Strokes', color: 'var(--accent-yellow)' },
                 'laser': { id: 'laserTool', label: '✨ LASER POINTER — Decaying Air Presentation Beam', color: 'var(--accent-pink)' },
                 'eraser': { id: 'eraserTool', label: '🧹 ERASER MODE — Erase with Index or Open Hand', color: '#fff' }
@@ -2279,7 +2434,10 @@
 
             const conf = toolMap[tool] || toolMap['pen'];
             const btn = document.getElementById(conf.id);
-            if (btn) btn.classList.add('active');
+            if (btn) {
+                btn.classList.add('active');
+                if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', 'true');
+            }
 
             const textEl = document.getElementById('currentModeText');
             const ledEl = document.getElementById('modeLed');
@@ -2291,6 +2449,10 @@
             }
 
             playSound('click');
+        }
+
+        function toggleEraserTool() {
+            setTool(state.currentTool === 'eraser' ? 'pen' : 'eraser');
         }
 
         function setColor(color, clickedElement = null) {
@@ -2374,22 +2536,31 @@
             playSound('click');
         }
 
+        function updateBrushPreviewDot() {
+            const dot = document.getElementById('sizePreviewDot');
+            if (!dot) return;
+            const previewPx = Math.max(4, Math.min(20, Math.round(state.brushSize * 0.5)));
+            dot.style.width = `${previewPx}px`;
+            dot.style.height = `${previewPx}px`;
+            dot.style.background = state.currentColor;
+            dot.style.opacity = String(state.opacity);
+        }
+
         // Sliders
         document.getElementById('brushSize').addEventListener('input', (e) => {
             const sz = parseInt(e.target.value, 10);
             state.brushSize = sz;
             document.getElementById('brushSizeLabel').textContent = `${sz}px`;
-            const dot = document.getElementById('sizePreviewDot');
-            if (dot) {
-                dot.style.width = `${Math.min(sz, 14)}px`;
-                dot.style.height = `${Math.min(sz, 14)}px`;
-            }
+            const mobileBtn = document.getElementById('mobileSizeBtn');
+            if (mobileBtn) mobileBtn.textContent = `${sz}px`;
+            updateBrushPreviewDot();
         });
 
         document.getElementById('opacity').addEventListener('input', (e) => {
             const op = parseInt(e.target.value, 10);
             state.opacity = op / 100;
             document.getElementById('opacityLabel').textContent = `${op}%`;
+            updateBrushPreviewDot();
         });
 
         // ==================== MODALS & ACTIONS ====================
@@ -2403,6 +2574,7 @@
             laserCtx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
             state.laserPoints = [];
             pushCanvasState();
+            state.hasUnsavedWork = false;
             const cm = document.getElementById('clearModal');
             if (cm && cm.open) cm.close();
             playSound('clear');
@@ -2514,16 +2686,201 @@
         }
 
         // ==================== SAVE & DOWNLOAD ====================
+        const GALLERY_STORAGE_KEY = 'airdraw_gallery_v1';
+        const GALLERY_MAX_ITEMS = 12;
+
+        function getGalleryItems() {
+            try {
+                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                console.warn('Gallery read error:', err);
+                return [];
+            }
+        }
+
+        function setGalleryItems(items) {
+            localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(items.slice(0, GALLERY_MAX_ITEMS)));
+        }
+
+        function createGalleryThumbnail() {
+            const exportCanvas = buildExportCanvas('current');
+            const thumbW = 320;
+            const thumbH = Math.max(180, Math.round((exportCanvas.height / Math.max(1, exportCanvas.width)) * thumbW));
+            const thumbCanvas = document.createElement('canvas');
+            thumbCanvas.width = thumbW;
+            thumbCanvas.height = thumbH;
+            thumbCanvas.getContext('2d').drawImage(exportCanvas, 0, 0, thumbW, thumbH);
+            return thumbCanvas.toDataURL('image/png');
+        }
+
         function saveDrawing() {
             try {
                 const dataUrl = drawingCanvas.toDataURL('image/png');
+                const thumbUrl = createGalleryThumbnail();
+                const now = new Date();
+                const item = {
+                    id: `art-${Date.now()}`,
+                    createdAt: now.toISOString(),
+                    label: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    bgMode: state.backgroundMode === 'camera' ? 'dark' : state.backgroundMode,
+                    mirrored: state.facingMode === 'user',
+                    dataUrl,
+                    thumbUrl
+                };
+                const items = [item, ...getGalleryItems()].slice(0, GALLERY_MAX_ITEMS);
+                setGalleryItems(items);
                 localStorage.setItem('airdraw_saved_artwork', dataUrl);
-                localStorage.setItem('airdraw_saved_time', new Date().toLocaleTimeString());
+                localStorage.setItem('airdraw_saved_time', item.label);
+                state.hasUnsavedWork = false;
                 playSound('save');
-                showToast('💾 Drawing Saved to Browser Memory!');
+                showToast('💾 Saved to My Drawings Gallery!');
             } catch (err) {
                 console.warn('LocalStorage save error:', err);
-                showToast('⚠️ Storage quota reached — please use Download instead');
+                const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+                showToast(isQuota
+                    ? '⚠️ Gallery storage quota full — delete an older item or Download PNG'
+                    : '⚠️ Could not save to browser storage — use Download PNG');
+            }
+        }
+
+        function openGalleryModal() {
+            playSound('click');
+            renderGalleryGrid();
+            const m = document.getElementById('galleryModal');
+            if (m) m.showModal();
+        }
+
+        function renderGalleryGrid() {
+            const grid = document.getElementById('galleryGrid');
+            const sub = document.getElementById('gallerySubtitle');
+            if (!grid) return;
+            const items = getGalleryItems();
+            if (sub) {
+                sub.textContent = items.length
+                    ? `${items.length} of ${GALLERY_MAX_ITEMS} saved drawings (newest first). Tap a thumbnail to load.`
+                    : 'No saved drawings yet. Click 💾 Save to Gallery to store your artwork locally.';
+            }
+            grid.innerHTML = '';
+            items.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = 'gallery-thumb-btn';
+                thumbBtn.setAttribute('aria-label', `Load drawing from ${item.label || 'gallery'}`);
+                thumbBtn.onclick = () => requestGalleryLoad(item.id);
+                const img = document.createElement('img');
+                img.src = item.thumbUrl || item.dataUrl;
+                img.alt = `Saved drawing ${item.label || ''}`;
+                thumbBtn.appendChild(img);
+
+                const meta = document.createElement('div');
+                meta.className = 'gallery-meta';
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = item.label || 'Saved';
+
+                const actions = document.createElement('div');
+                actions.className = 'gallery-actions';
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'gallery-icon-btn';
+                dlBtn.textContent = '⬇️';
+                dlBtn.title = 'Download PNG';
+                dlBtn.setAttribute('aria-label', `Download drawing ${item.label || ''}`);
+                dlBtn.onclick = () => downloadGalleryItem(item.id);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'gallery-icon-btn';
+                delBtn.textContent = '🗑️';
+                delBtn.title = 'Delete drawing';
+                delBtn.setAttribute('aria-label', `Delete drawing ${item.label || ''}`);
+                delBtn.onclick = () => deleteGalleryItem(item.id);
+
+                actions.appendChild(dlBtn);
+                actions.appendChild(delBtn);
+                meta.appendChild(labelSpan);
+                meta.appendChild(actions);
+                card.appendChild(thumbBtn);
+                card.appendChild(meta);
+                grid.appendChild(card);
+            });
+        }
+
+        function requestGalleryLoad(id) {
+            state.pendingGalleryLoadId = id;
+            if (state.hasUnsavedWork) {
+                const confirmModal = document.getElementById('galleryLoadConfirmModal');
+                if (confirmModal) confirmModal.showModal();
+                return;
+            }
+            confirmGalleryLoad();
+        }
+
+        function confirmGalleryLoad() {
+            const id = state.pendingGalleryLoadId;
+            state.pendingGalleryLoadId = null;
+            const confirmModal = document.getElementById('galleryLoadConfirmModal');
+            if (confirmModal && confirmModal.open) confirmModal.close();
+            const item = getGalleryItems().find(x => x.id === id);
+            if (!item) return;
+            const img = new Image();
+            img.onload = () => {
+                drawCtx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height);
+                drawCtx.drawImage(img, 0, 0, drawingCanvas.width, drawingCanvas.height);
+                pushCanvasState();
+                state.hasUnsavedWork = false;
+                const gm = document.getElementById('galleryModal');
+                if (gm && gm.open) gm.close();
+                playSound('save');
+                showToast(`📂 Loaded drawing (${item.label || 'Saved'})`);
+            };
+            img.src = item.dataUrl;
+        }
+
+        function downloadGalleryItem(id) {
+            const item = getGalleryItems().find(x => x.id === id);
+            if (!item) return;
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth || drawingCanvas.width;
+                c.height = img.naturalHeight || drawingCanvas.height;
+                const ctx = c.getContext('2d');
+                if (item.bgMode !== 'transparent') {
+                    ctx.fillStyle = item.bgMode === 'white' ? '#f5f7fa' : (item.bgMode === 'slate' ? '#141a24' : '#06070a');
+                    ctx.fillRect(0, 0, c.width, c.height);
+                }
+                ctx.save();
+                if (item.mirrored) {
+                    ctx.translate(c.width, 0);
+                    ctx.scale(-1, 1);
+                }
+                ctx.drawImage(img, 0, 0);
+                ctx.restore();
+                const link = document.createElement('a');
+                link.download = `airdraw-${item.id || Date.now()}.png`;
+                link.href = c.toDataURL('image/png');
+                link.click();
+                playSound('save');
+                showToast('📥 Gallery drawing downloaded!');
+            };
+            img.src = item.dataUrl;
+        }
+
+        function deleteGalleryItem(id) {
+            try {
+                const next = getGalleryItems().filter(x => x.id !== id);
+                setGalleryItems(next);
+                renderGalleryGrid();
+                playSound('undo');
+                showToast('🗑️ Deleted from gallery');
+            } catch (err) {
+                showToast('⚠️ Failed to update gallery storage');
             }
         }
 
@@ -2548,7 +2905,7 @@
             }
         }
 
-        function executeDownload(style = 'dark') {
+        function buildExportCanvas(style = 'current') {
             const downloadCanvas = document.createElement('canvas');
             const w = drawingCanvas.width;
             const h = drawingCanvas.height;
@@ -2556,10 +2913,20 @@
             downloadCanvas.height = h;
             const dlCtx = downloadCanvas.getContext('2d');
 
-            if (style === 'dark') {
+            const effectiveStyle = style === 'current'
+                ? (state.backgroundMode === 'camera' ? 'dark' : state.backgroundMode)
+                : style;
+
+            if (effectiveStyle === 'dark') {
                 dlCtx.fillStyle = '#06070a';
                 dlCtx.fillRect(0, 0, w, h);
-            } else if (style === 'camera' && video.readyState >= 2) {
+            } else if (effectiveStyle === 'slate') {
+                dlCtx.fillStyle = '#141a24';
+                dlCtx.fillRect(0, 0, w, h);
+            } else if (effectiveStyle === 'white') {
+                dlCtx.fillStyle = '#f5f7fa';
+                dlCtx.fillRect(0, 0, w, h);
+            } else if (effectiveStyle === 'camera' && video.readyState >= 2) {
                 dlCtx.save();
                 if (state.facingMode === 'user') {
                     dlCtx.translate(w, 0);
@@ -2577,9 +2944,14 @@
             }
             dlCtx.drawImage(drawingCanvas, 0, 0);
             dlCtx.restore();
+            return downloadCanvas;
+        }
+
+        function executeDownload(style = 'current') {
+            const downloadCanvas = buildExportCanvas(style);
 
             const link = document.createElement('a');
-            link.download = `AirDraw_Pro_${style}_${Date.now()}.png`;
+            link.download = `airdraw-${Date.now()}.png`;
             link.href = downloadCanvas.toDataURL('image/png');
             link.click();
 
@@ -2587,6 +2959,29 @@
             if (modal && modal.open) modal.close();
             playSound('save');
             showToast('📥 Artwork Downloaded Successfully!');
+        }
+
+        async function copyDrawingToClipboard() {
+            try {
+                if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {
+                    showToast('⚠️ Clipboard image copy not supported in this browser');
+                    return;
+                }
+                const exportCanvas = buildExportCanvas('current');
+                const blob = await new Promise((resolve) => exportCanvas.toBlob(resolve, 'image/png'));
+                if (!blob) {
+                    showToast('⚠️ Could not encode PNG for clipboard');
+                    return;
+                }
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                const modal = document.getElementById('downloadModal');
+                if (modal && modal.open) modal.close();
+                playSound('save');
+                showToast('📋 Image Copied to Clipboard!');
+            } catch (err) {
+                console.warn('Clipboard copy failed:', err);
+                showToast('⚠️ Clipboard permission denied — use Download PNG instead');
+            }
         }
 
         // ==================== TOAST NOTIFICATION ====================
@@ -2985,6 +3380,56 @@
             drawCtx.restore();
         }
 
+        function isShapeTool(tool = state.currentTool) {
+            return tool === 'line' || tool === 'rect' || tool === 'circle';
+        }
+
+        function traceShapePath(ctx, tool, p1, p2) {
+            ctx.beginPath();
+            if (tool === 'line') {
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+            } else if (tool === 'rect') {
+                ctx.rect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y);
+            } else if (tool === 'circle') {
+                const radius = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                ctx.arc(p1.x, p1.y, radius, 0, Math.PI * 2);
+            }
+        }
+
+        function drawShapeOnContext(ctx, tool, p1, p2, color, size, opacity = 1.0, isPreview = false) {
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (isPreview) ctx.setLineDash([6, 4]);
+
+            if (CONFIG.glowIntensity > 0) {
+                ctx.globalAlpha = 0.18 * opacity * CONFIG.glowIntensity;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = size * 2.4;
+                traceShapePath(ctx, tool, p1, p2);
+                ctx.stroke();
+
+                ctx.globalAlpha = 0.38 * opacity * CONFIG.glowIntensity;
+                ctx.lineWidth = size * 1.5;
+                traceShapePath(ctx, tool, p1, p2);
+                ctx.stroke();
+            }
+
+            ctx.globalAlpha = opacity;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = size;
+            traceShapePath(ctx, tool, p1, p2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function renderShapePreview(ctx) {
+            if (!state.isDrawing || !isShapeTool() || !state.shapeStartPoint || !state.shapeCurrentPoint) return;
+            const previewColor = state.shapeColor || state.currentColor;
+            drawShapeOnContext(ctx, state.currentTool, state.shapeStartPoint, state.shapeCurrentPoint, previewColor, state.brushSize, state.opacity, true);
+        }
+
         function eraseAt(x, y, radius) {
             drawCtx.save();
             drawCtx.globalCompositeOperation = 'destination-out';
@@ -3223,6 +3668,7 @@
                 uiCtx.fillText('✊ MOVING PANEL', fingerX + 15, fingerY - 10);
                 uiCtx.restore();
             }
+            renderShapePreview(uiCtx);
         }
 
         // ==================== UNIVERSAL AIR-TOUCH SCREEN SELECTION ====================
@@ -3525,6 +3971,19 @@
                 return;
             }
 
+            if (isShapeTool()) {
+                if (!state.isDrawing || !state.shapeStartPoint) {
+                    state.isDrawing = true;
+                    state.shapeStartPoint = { ...point };
+                    state.shapeCurrentPoint = { ...point };
+                    state.shapeColor = strokeColor;
+                } else {
+                    state.shapeCurrentPoint = { ...point };
+                }
+                state.lastPoint = { ...point };
+                return;
+            }
+
             if (!state.isDrawing) {
                 state.isDrawing = true;
                 state.lastPoint = { ...point };
@@ -3563,9 +4022,23 @@
 
         function stopStroke() {
             if (state.isDrawing) {
+                if (isShapeTool() && state.shapeStartPoint && state.shapeCurrentPoint) {
+                    const dist = Math.hypot(
+                        state.shapeCurrentPoint.x - state.shapeStartPoint.x,
+                        state.shapeCurrentPoint.y - state.shapeStartPoint.y
+                    );
+                    if (dist >= 2) {
+                        const color = state.shapeColor || state.currentColor;
+                        drawShapeOnContext(drawCtx, state.currentTool, state.shapeStartPoint, state.shapeCurrentPoint, color, state.brushSize, state.opacity, false);
+                        pushCanvasState();
+                    }
+                    state.shapeStartPoint = null;
+                    state.shapeCurrentPoint = null;
+                    state.shapeColor = null;
+                }
                 state.isDrawing = false;
                 state.lastPoint = null;
-                if (state.strokePointCount > 1) {
+                if (state.strokePointCount >= 1) {
                     pushCanvasState();
                 }
                 state.strokePointCount = 0;
@@ -3968,6 +4441,7 @@
                 uiCtx.fill();
             }
             uiCtx.restore();
+            renderShapePreview(uiCtx);
         }
 
         drawingCanvas.addEventListener('pointerdown', (e) => {
@@ -3976,9 +4450,21 @@
             const pt = getCanvasPoint(e);
             state.isDrawing = true;
             state.lastPoint = { ...pt };
+            if (isShapeTool()) {
+                state.strokePointCount = 0;
+                state.shapeStartPoint = { ...pt };
+                state.shapeCurrentPoint = { ...pt };
+                state.shapeColor = state.rainbowMode ? `hsl(${state.rainbowHue}, 100%, 55%)` : state.currentColor;
+                renderPointerCursor(pt);
+                return;
+            }
+            state.strokePointCount = 1;
 
             if (state.currentTool === 'eraser') {
                 eraseAt(pt.x, pt.y, CONFIG.eraserRadius);
+            } else if (state.currentTool === 'pen' || state.currentTool === 'highlighter') {
+                const c = state.rainbowMode ? `hsl(${state.rainbowHue}, 100%, 55%)` : state.currentColor;
+                drawStroke(pt.x, pt.y, pt.x + 0.1, pt.y + 0.1, c, state.brushSize, state.opacity, state.currentTool === 'highlighter');
             }
         });
 
@@ -4029,6 +4515,12 @@
 
         // ==================== KEYBOARD SHORTCUTS ====================
         document.addEventListener('keydown', (e) => {
+            const target = e.target;
+            const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+            const isTextInput = tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable) ||
+                (tag === 'INPUT' && !['range', 'checkbox', 'radio', 'button', 'color'].includes(target.type));
+            if (isTextInput) return;
+
             getAudioContext();
             const key = e.key.toLowerCase();
 
