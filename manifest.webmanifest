@@ -1,5 +1,5 @@
 {
-  "name": "AirDraw Pro — Contactless AI Spatial Drawing",
+  "name": "AirDraw Pro \u2014 Contactless AI Spatial Drawing",
   "short_name": "AirDraw Pro",
   "description": "Next-generation touchless air drawing web application powered by Google MediaPipe AI hand tracking, sub-pixel 1-Euro filter, and real-time neon glow strokes.",
   "start_url": "./index.html",
@@ -46,6 +46,18 @@
       "short_name": "Draw",
       "description": "Launch AirDraw Pro touchless canvas",
       "url": "./index.html"
+    }
+  ],
+  "id": "./index.html",
+  "lang": "en",
+  "dir": "ltr",
+  "screenshots": [
+    {
+      "src": "./og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "AirDraw \u2014 draw in the air with hand gestures"
     }
   ]
 }

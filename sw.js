@@ -1,8 +1,22 @@
 // AirDraw Pro — Service Worker for PWA Installation & Offline Support
-const CACHE_NAME = 'airdraw-cache-v1.7.0';
+const CACHE_NAME = 'airdraw-cache-v1.8.0';
+const CORE_ASSETS = [
+    './',
+    './index.html',
+    './manifest.webmanifest',
+    './favicon.ico',
+    './icons/icon-192.png',
+    './icons/icon-512.png',
+    './icons/icon-maskable-192.png',
+    './icons/icon-maskable-512.png'
+];
 
 self.addEventListener('install', (event) => {
-    self.skipWaiting();
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+            .then(() => self.skipWaiting())
+    );
 });
 
 self.addEventListener('activate', (event) => {
@@ -30,6 +44,14 @@ self.addEventListener('fetch', (event) => {
     }
 
     event.respondWith(
-        fetch(event.request).catch(() => caches.match(event.request))
+        fetch(event.request)
+            .then((res) => {
+                if (res && res.status === 200 && new URL(event.request.url).origin === self.location.origin) {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return res;
+            })
+            .catch(() => caches.match(event.request))
     );
 });
