@@ -1,7 +1,7 @@
 # AirDraw Pro — Complete Technical Specification & Documentation
 
 ## 1. Executive Summary
-AirDraw Pro is an AI-powered touchless web application that enables users to draw, sketch, and interact with canvas elements in mid-air using hand gestures captured by standard laptop webcams or mobile smartphone cameras (front and rear). It operates without special hardware, depth sensors, or wearables.
+AirDraw Pro is an AI-powered touchless website that enables users to draw, sketch, and interact with canvas elements in mid-air using hand gestures captured by standard laptop webcams or mobile smartphone cameras (front and rear). It operates without special hardware, depth sensors, or wearables.
 
 ## 2. Mathematical Models & Signal Processing
 ### 2.1 One-Euro Adaptive Filter

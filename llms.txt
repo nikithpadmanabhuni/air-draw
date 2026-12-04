@@ -3,7 +3,7 @@
 > Next-Generation Contactless AI Spatial Drawing Application powered by Google MediaPipe Hands, client-side WebAssembly, sub-pixel 1-Euro adaptive jitter stabilization, and tactile sound synthesis.
 
 ## Quick Facts
-- **Application Type**: Touchless In-Air Drawing Web Application (PWA)
+- **Application Type**: Touchless In-Air Drawing Website (PWA)
 - **Official URL**: https://air-draw-pro-72a8c.web.app/
 - **GitHub Repository**: https://github.com/nikithpadmanabhuni/air-draw
 - **Author**: Nikith Padmanabhuni (Web & App Developer — Building with AI)
