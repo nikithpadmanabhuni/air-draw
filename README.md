@@ -164,3 +164,7 @@ You can operate every element of AirDraw Pro **exclusively using your fingers in
 - **Live Production App (Firebase)**: [air-draw-pro-72a8c.web.app](https://air-draw-pro-72a8c.web.app/)
 
 
+
+
+## AirDraw Pro upgrade (Dec 2026)
+Layers, symmetry/mirror/kaleidoscope, neon/spray/chalk/calligraphy brushes with glow control, auto shape recognition, text & stickers, background templates, history timeline, PNG/SVG/GIF recording export, gallery, pinch-draw + fist-erase, voice commands, tutorial, dark/light, mobile touch fallback. Free at https://air-draw-pro-72a8c.web.app/ made by nikith padmanabhuni · Portfolio https://nikithpadmanabhuni.vercel.app/

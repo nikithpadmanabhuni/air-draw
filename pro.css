@@ -1,0 +1,23 @@
+#proBtn{position:fixed;right:14px;bottom:64px;z-index:9998;background:linear-gradient(135deg,#00e5ff,#9d4edd);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,229,255,.45)}
+#proPanel{position:fixed;right:12px;bottom:118px;z-index:9999;width:min(360px,94vw);max-height:76vh;overflow:auto;background:rgba(10,14,24,.96);color:#eef4ff;border:1px solid rgba(0,229,255,.4);border-radius:18px;padding:14px;display:none;font-family:system-ui,sans-serif}
+#proPanel.open{display:block}
+#proPanel h3{margin:12px 0 6px;font-size:14px;color:#00e5ff}
+#proPanel button,#proPanel select,#proPanel input[type=text]{background:#1b2740;color:#fff;border:1px solid #35507e;border-radius:10px;padding:8px 10px;margin:3px;cursor:pointer}
+#proPanel button.on{background:#16a34a;border-color:#4ade80;font-weight:800}
+#proPanel .row{display:flex;flex-wrap:wrap;align-items:center}
+#proPanel label{font-size:12px}
+.pro-layer{display:flex;gap:6px;align-items:center;background:#141e33;border-radius:10px;padding:6px;margin:4px 0}
+.pro-layer.active{outline:2px solid #00e5ff}
+.pro-layer img,.pro-hist img{width:56px;height:34px;object-fit:cover;background:#222;border-radius:6px;cursor:pointer}
+.pro-hist{display:flex;gap:6px;overflow-x:auto;padding:4px}
+.pro-hist figure{margin:0;text-align:center;font-size:10px}
+.pro-hist figure.cur img{outline:3px solid #16a34a}
+body.pro-light #proPanel{background:rgba(255,255,255,.97);color:#0b1220}
+body.pro-light #proPanel button,body.pro-light #proPanel select,body.pro-light #proPanel input[type=text]{background:#e6edf8;color:#0b1220;border-color:#9db4d6}
+body.pro-light #proPanel button.on{background:#16a34a;color:#fff}
+#proTutorial{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}
+#proTutorial.open{display:flex}
+#proTutorial .card{background:#101a2e;color:#fff;max-width:520px;width:92vw;border-radius:20px;padding:24px;font-family:system-ui}
+body.pro-light #proTutorial .card{background:#fff;color:#0b1220}
+#proTutorial button{background:#00a8c8;color:#fff;border:0;border-radius:10px;padding:10px 16px;margin:4px;cursor:pointer;font-weight:700}
+@media(max-width:640px){#proBtn{bottom:86px;padding:10px 14px}#proPanel{bottom:140px}}

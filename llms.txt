@@ -45,3 +45,6 @@ AirDraw was built by **Nikith Padmanabhuni**, a Web & App Developer from Ongole,
 - [LinkedIn](https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/)
 - [Facebook](https://www.facebook.com/profile.php?id=61597209383918)
 - Email: hjkg67773@gmail.com
+
+## AirDraw Pro upgrade (Dec 2026)
+Layers, symmetry/mirror/kaleidoscope, neon/spray/chalk/calligraphy brushes with glow control, auto shape recognition, text & stickers, background templates, history timeline, PNG/SVG/GIF recording export, gallery, pinch-draw + fist-erase, voice commands, tutorial, dark/light, mobile touch fallback. Free at https://air-draw-pro-72a8c.web.app/ made by nikith padmanabhuni · Portfolio https://nikithpadmanabhuni.vercel.app/
