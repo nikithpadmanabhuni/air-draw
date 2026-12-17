@@ -1,0 +1,23 @@
+#reviewBtn{position:fixed;left:14px;bottom:64px;z-index:9998;background:#fff;color:#0b1220;border:2px solid #00a8c8;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:system-ui,sans-serif}
+#reviewPanel{position:fixed;left:12px;bottom:118px;z-index:9999;width:min(380px,94vw);max-height:76vh;overflow:auto;background:#fff;color:#0b1220;border:2px solid #00a8c8;border-radius:18px;padding:18px;display:none;font-family:system-ui,sans-serif;box-sizing:border-box}
+#reviewPanel.open{display:block}
+#reviewPanel h2{margin:0 0 6px;font-size:22px;color:#0b1220}
+#reviewPanel p{font-size:15px;line-height:1.55;color:#1e293b}
+#reviewPanel label{display:block;font-weight:700;margin:12px 0 6px;color:#0b1220}
+#reviewPanel input[type=text],#reviewPanel textarea{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #64748b;border-radius:10px;font:inherit;font-size:16px;color:#0b1220;background:#fff}
+#reviewStars{display:flex;gap:4px}
+#reviewStars button{font-size:32px;line-height:1;background:none;border:0;cursor:pointer;color:#94a3b8;padding:6px;min-width:44px;min-height:44px}
+#reviewStars button.on{color:#f59e0b}
+#reviewSubmit{width:100%;min-height:48px;margin-top:14px;border:0;border-radius:12px;background:#0369a1;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#reviewSubmit:disabled{opacity:.6}
+#reviewClose{float:right;background:#e2e8f0;color:#0b1220;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.review-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#reviewMsg{font-weight:700}
+#reviewMsg.ok{color:#15803d}
+#reviewMsg.err{color:#b91c1c}
+#reviewList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#reviewList li{border:1.5px solid #cbd5e1;border-radius:12px;padding:12px}
+#reviewList .stars{color:#f59e0b;font-size:18px;margin:0}
+#reviewList .txt{margin:6px 0;overflow-wrap:anywhere}
+#reviewList .who{margin:0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:640px){#reviewBtn{bottom:86px;padding:10px 14px}#reviewPanel{bottom:140px}}

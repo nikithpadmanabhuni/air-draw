@@ -1,9 +1,9 @@
 // AirDraw Pro — Service Worker for PWA Installation & Offline Support
-const CACHE_NAME = 'airdraw-cache-v2.0.0';
+const CACHE_NAME = 'airdraw-cache-v2.1.0';
 const CORE_ASSETS = [
     './',
     './index.html',
-    './manifest.webmanifest','./pro.js','./pro.css',
+    './manifest.webmanifest','./pro.js','./pro.css','./reviews.js','./reviews.css',
     './favicon.ico',
     './icons/icon-192.png',
     './icons/icon-512.png',
