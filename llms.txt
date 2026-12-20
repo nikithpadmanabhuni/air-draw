@@ -50,3 +50,5 @@ AirDraw was built by **Nikith Padmanabhuni**, a Web & App Developer from Ongole,
 Layers, symmetry/mirror/kaleidoscope, neon/spray/chalk/calligraphy brushes with glow control, auto shape recognition, text & stickers, background templates, history timeline, PNG/SVG/GIF recording export, gallery, pinch-draw + fist-erase, voice commands, tutorial, dark/light, mobile touch fallback. Free at https://air-draw-pro-72a8c.web.app/ made by nikith padmanabhuni · Portfolio https://nikithpadmanabhuni.vercel.app/
 
 Security: /.well-known/security.txt — contact hjkg67773@gmail.com. We never ask for OTPs or passwords by chat, call or email.
+
+More free tools by Nikith Padmanabhuni: StudyLens https://study-lens-nikith.vercel.app/ · All Free Things https://all-free-things-nikith.vercel.app/ · SkillSwap https://skillswap-campus-e41d7.web.app/ — AirDraw is free, no login, camera video stays on-device.
